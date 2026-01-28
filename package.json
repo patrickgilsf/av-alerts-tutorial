@@ -1,0 +1,25 @@
+{
+  "name": "tutorial-lambda",
+  "version": "1.0.0",
+  "description": "AWS Lambda tutorial function",
+  "type": "module",
+  "main": "index.mjs",
+  "scripts": {
+    "deploy": "zip -r function.zip index.mjs credentials.mjs handlers.mjs slack.mjs zoom.mjs node_modules && aws lambda update-function-code --function-name <DELETED> --region us-west-2 --zip-file fileb://function.zip && rm function.zip",
+    "logs": "aws logs tail /aws/lambda/av-aws-tutorial --region us-west-2 --follow",
+    "invoke": "aws lambda invoke --function-name av-aws-tutorial --region us-west-2 response.json && cat response.json && rm response.json",
+    "get-config": "aws lambda get-function-configuration --function-name av-aws-tutorial --region us-west-2"
+  },
+  "keywords": [
+    "lambda",
+    "aws"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@aws-sdk/client-kms": "^3.914.0",
+    "@slack/web-api": "^7.11.0",
+    "axios": "^1.7.7",
+    "crypto": "^1.0.1"
+  }
+}
